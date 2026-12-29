@@ -247,3 +247,20 @@ def test_snapshot_dims_generates_manifest(tmp_path, monkeypatch):
         dims_snapshot.snapshot_dims("2025-10-01", silver_base_path=str(source_dir))
 
         mock_gen.assert_called()
+
+
+def test_as_date_reads_strings_and_dates():
+    df = pl.DataFrame(
+        {
+            "text": ["2025-10-01", "not a date", None],
+            "day": [date(2025, 10, 1), None, None],
+        }
+    )
+
+    result = df.select(
+        dims_snapshot._as_date(df, "text").alias("text"),
+        dims_snapshot._as_date(df, "day").alias("day"),
+    )
+
+    assert result["text"].to_list() == [date(2025, 10, 1), None, None]
+    assert result["day"].to_list() == [date(2025, 10, 1), None, None]
