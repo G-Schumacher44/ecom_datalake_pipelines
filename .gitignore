@@ -25,6 +25,7 @@ SECURITY.md
 # Test coverage artifacts
 coverage_html/
 .coverage
+coverage.xml
 htmlcov/
 
 # Package manager lock files (using conda)

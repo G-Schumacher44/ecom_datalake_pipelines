@@ -95,8 +95,8 @@ def main():
             # Create a view to test the logic
             con.execute(f"CREATE OR REPLACE VIEW {model_name} AS {duck_sql}")
             # Verify we can select from it
-            res = con.execute(f"SELECT * FROM {model_name} LIMIT 5").pl()
-            print(f"  ✅ SUCCESS: Logic valid. Sample rows: {len(res)}")
+            rows = con.execute(f"SELECT * FROM {model_name} LIMIT 5").fetchall()
+            print(f"  ✅ SUCCESS: Logic valid. Sample rows: {len(rows)}")
             success_count += 1
         except Exception as e:
             print(f"  ❌ FAILED: Logic error in {model_name}")

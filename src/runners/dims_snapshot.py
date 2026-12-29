@@ -58,6 +58,13 @@ def _load_table(base_path: str, table: str) -> pl.DataFrame:
         raise FileNotFoundError(f"Missing parquet for {table}: {glob_path}") from exc
 
 
+def _as_date(df: pl.DataFrame, column: str) -> pl.Expr:
+    """Read a column as dates; ISO strings are parsed, unreadable values become null."""
+    if df.schema[column] == pl.String:
+        return pl.col(column).str.to_date("%Y-%m-%d", strict=False)
+    return pl.col(column).cast(pl.Date, strict=False)
+
+
 def _write_snapshot(
     df: pl.DataFrame, dims_path: str, table: str, run_date: str
 ) -> None:
@@ -119,7 +126,7 @@ def snapshot_dims(run_date: str, silver_base_path: str | None = None) -> None:
         df = _load_table(silver_base_path, table)
         if table == "customers":
             df = df.with_columns(
-                pl.col("signup_date").cast(pl.Date, strict=False).alias("signup_date"),
+                _as_date(df, "signup_date").alias("signup_date"),
                 pl.lit(run_dt).cast(pl.Date).alias("as_of_dt"),
             )
             if not ignore_customer_signup:
@@ -131,9 +138,7 @@ def snapshot_dims(run_date: str, silver_base_path: str | None = None) -> None:
             # Cast ingestion_dt to Date if it exists
             if "ingestion_dt" in df.columns:
                 base_df = df.with_columns(
-                    pl.col("ingestion_dt")
-                    .cast(pl.Date, strict=False)
-                    .alias("ingestion_dt"),
+                    _as_date(df, "ingestion_dt").alias("ingestion_dt"),
                 )
             else:
                 logger.warning(
