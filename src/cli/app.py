@@ -104,8 +104,7 @@ def _clear_dir(path: Path) -> None:
 @click.group(
     context_settings={"help_option_names": ["-h", "--help"]},
     help="E-commerce data lake CLI. Use action-style commands like `dim run-strict`.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Common examples
         ---------------
 
@@ -133,8 +132,7 @@ def _clear_dir(path: Path) -> None:
 
           Local demo:
             ecomlake local demo
-        """
-    ),
+        """),
     invoke_without_command=True,
 )
 @click.option(
@@ -159,8 +157,7 @@ def version() -> None:
 
 @cli.group(
     help="Bronze layer operations (profile + validate).",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -172,8 +169,7 @@ def version() -> None:
 
           Validate samples:
             ecomlake bronze validate-samples --date 2024-01-03
-        """
-    ),
+        """),
 )
 def bronze() -> None:
     pass
@@ -210,8 +206,7 @@ def validate_samples(ctx: click.Context) -> None:
 
 @cli.group(
     help="Dimension snapshot operations.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -223,8 +218,7 @@ def validate_samples(ctx: click.Context) -> None:
 
           Validate:
             ecomlake dim validate --run-date 2024-01-03 --enforce-quality
-        """
-    ),
+        """),
 )
 def dim() -> None:
     pass
@@ -271,8 +265,7 @@ def dim_run_strict(ctx: click.Context) -> None:
 
 @cli.group(
     help="Base Silver operations (dbt-duckdb + validation).",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -284,8 +277,7 @@ def dim_run_strict(ctx: click.Context) -> None:
 
           Run (strict):
             ecomlake silver run-strict --select base_silver.*
-        """
-    ),
+        """),
 )
 def silver() -> None:
     pass
@@ -329,8 +321,7 @@ def silver_run_strict(ctx: click.Context) -> None:
 
 @cli.group(
     help="Enriched Silver operations.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -342,8 +333,7 @@ def silver_run_strict(ctx: click.Context) -> None:
 
           Validate:
             ecomlake enriched validate --ingest-dt 2024-01-03
-        """
-    ),
+        """),
 )
 def enriched() -> None:
     pass
@@ -393,8 +383,7 @@ def enriched_run_strict(ctx: click.Context) -> None:
 @cli.group(
     name="sample",
     help="Sample data operations (pull/package).",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -403,8 +392,7 @@ def enriched_run_strict(ctx: click.Context) -> None:
 
           Package:
             ecomlake sample package --months 2020-01,2020-02
-        """
-    ),
+        """),
 )
 def sample_group() -> None:
     pass
@@ -432,8 +420,7 @@ def sample_package(ctx: click.Context) -> None:
 
 @cli.group(
     help="Storage reporting tools.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -443,8 +430,7 @@ def sample_package(ctx: click.Context) -> None:
           Custom report:
             ecomlake bucket report acme-analytics-raw ecom/raw \\
               docs/data/BRONZE_SIZES.md
-        """
-    ),
+        """),
 )
 def bucket() -> None:
     pass
@@ -462,8 +448,7 @@ def bucket_report(ctx: click.Context) -> None:
 
 @cli.group(
     help="Airflow lifecycle and DAG controls.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -476,8 +461,7 @@ def bucket_report(ctx: click.Context) -> None:
 
           Strict mode:
             ecomlake airflow strict-mode
-        """
-    ),
+        """),
 )
 def airflow() -> None:
     pass
@@ -696,8 +680,7 @@ def airflow_prod_sim_mode() -> None:
 
 @cli.group(
     help="Pipeline execution helpers.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -709,8 +692,7 @@ def airflow_prod_sim_mode() -> None:
 
           Docker (dev):
             ecomlake pipeline dev-docker 2025-10-04
-        """
-    ),
+        """),
 )
 def pipeline() -> None:
     pass
@@ -904,16 +886,14 @@ def pipeline_prod_sim_docker(date: str) -> None:
 
 @cli.group(
     help="dbt helpers.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
           ecomlake dbt deps
           ecomlake dbt build
           ecomlake dbt test
-        """
-    ),
+        """),
 )
 def dbt() -> None:
     pass
@@ -948,16 +928,14 @@ def dbt_test() -> None:
 
 @cli.group(
     help="Developer workflows.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
           ecomlake dev test
           ecomlake dev lint
           ecomlake dev format
-        """
-    ),
+        """),
 )
 def dev() -> None:
     pass
@@ -987,8 +965,7 @@ def dev_type_check() -> None:
 
 @cli.group(
     help="Local (no Docker) pipeline helpers.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
@@ -1000,8 +977,7 @@ def dev_type_check() -> None:
 
           Demo:
             ecomlake local demo
-        """
-    ),
+        """),
 )
 def local() -> None:
     pass
@@ -1453,15 +1429,13 @@ def local_demo_full() -> None:
 
 @cli.group(
     help="Deployment helpers.",
-    epilog=textwrap.dedent(
-        """\
+    epilog=textwrap.dedent("""\
         Examples
         --------
 
           ecomlake deploy build-versioned
           ecomlake deploy push-image --project-id my-project-123
-        """
-    ),
+        """),
 )
 def deploy() -> None:
     pass
